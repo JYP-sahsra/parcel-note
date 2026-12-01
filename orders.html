@@ -1,46 +1,14 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#234b3b"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-  <title>예상 배송비 시뮬레이터 · Parcel Note</title>
-  <link rel="stylesheet" href="simulator.css">
-</head>
-<body>
-<header class="mast"><div class="frame nav">
-  <a class="wordmark" href="orders.html" aria-label="Parcel Note"><i aria-hidden="true"></i>Parcel Note</a>
-  <div class="navlinks"><a id="quantityLink" href="index.html" data-msg="quantityLink"></a><button type="button" id="language"></button></div>
-</div></header>
-<main class="frame">
-  <div class="intro"><div><span id="source" class="source"></span><h1 data-msg="title">예상 배송비 시뮬레이터</h1><p data-msg="intro"></p></div></div>
-  <a class="mobilejump" href="#estimate" data-msg="jump"></a>
-  <div class="layout"><div class="inputs">
-    <section class="panel">
-      <h2 data-msg="cargo"></h2>
-      <div class="seg" role="group"><button type="button" data-mode="stock" data-msg="stock"></button><button type="button" data-mode="manual" data-msg="manual"></button></div>
-      <div id="stockControls">
-        <form id="lookup" autocomplete="off"><label for="order" data-msg="order"></label><div class="fieldrow"><input id="order" maxlength="40" spellcheck="false" placeholder="DEMO-1001"><button class="dark" data-msg="lookup"></button></div></form>
-        <div class="lookupnote"><span data-msg="sampleHint"></span><button class="textbtn" id="sample" type="button" data-msg="loadSample"></button></div>
-        <div role="status" id="inventory"></div>
-      </div>
-      <p id="manualHint" class="helper" data-msg="manualHint" hidden></p>
-    </section>
-    <section class="panel"><h2 data-msg="destination"></h2>
-      <div class="route"><div><small data-msg="from"></small><strong data-msg="korea"></strong></div><span aria-hidden="true">→</span>
-      <label><small data-msg="to"></small><select id="country"></select></label></div>
-      <label id="customWrap" hidden><span data-msg="countryCode"></span><input id="customCountry" maxlength="2" placeholder="BR" autocapitalize="characters" spellcheck="false"></label>
-    </section>
-    <section class="panel"><div class="sectiontop"><h2 data-msg="packages"></h2><button class="textbtn" id="reset" type="button" data-msg="restore"></button></div>
-      <p class="helper" id="boxHelp"></p><div id="boxes"></div><button type="button" id="add" class="add" data-msg="add" hidden></button>
-    </section>
-  </div><aside class="results" id="estimate" tabindex="-1"><section class="panel estimate">
-    <div class="estimatehead"><p id="basisTag"></p><h2 data-msg="estimates"></h2><small id="routeLabel"></small></div>
-    <div class="estimatebody"><p id="resultStatus" role="status"></p><div id="options"></div><div id="breakdown"></div></div>
-  </section>
-  <section class="sharebox" id="sharePanel"><button id="share" type="button" data-msg="share"></button><span id="shareStatus" role="status"></span><input id="shareUrl" aria-label="URL" readonly hidden></section>
-  </aside></div>
-  <footer><strong>Parcel Note</strong><p data-msg="foot"></p></footer>
-</main>
-<noscript>배송비를 계산하려면 JavaScript를 켜 주세요. Enable JavaScript to use the simulator.</noscript>
-<script src="orders.js"></script><script src="simulator.js"></script><script>mountSimulator();</script>
-</body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#214b38"><title>출고 예상 배송비 · Parcel Note</title><link rel="stylesheet" href="simulator.css"></head>
+<body><header class="mast"><div class="frame nav"><strong class="wordmark"><i aria-hidden="true"></i>Parcel Note</strong><button type="button" class="plain" id="language">English</button></div></header>
+<main class="frame"><div class="intro"><span class="source" id="basis"></span><h1 id="title">출고 예상 배송비</h1><p id="intro"></p></div>
+<div class="layout"><div><section class="panel"><h2 id="lookupTitle"></h2>
+<form id="lookup" autocomplete="off"><label for="order" id="orderLabel"></label><div class="fieldrow"><input type="text" id="order" spellcheck="false" maxlength="64"><button class="dark" id="submit"></button></div></form>
+<div class="lookupnote"><button class="textbtn" type="button" id="example"></button></div>
+<div id="inventory" aria-live="polite"></div></section>
+<section class="panel"><h2 id="routeTitle"></h2><div class="route"><div><small id="fromLabel"></small><strong id="from"></strong></div><span aria-hidden="true">→</span><label><small id="toLabel"></small><select id="country"></select></label></div><label id="otherWrap" hidden><span id="otherLabel"></span> <input id="other" maxlength="2" autocapitalize="characters" placeholder="BR"></label></section>
+<section class="panel"><h2 id="packingTitle"></h2><div id="packing"></div></section>
+</div>
+<aside class="results"><section class="panel estimate"><div class="estimatehead"><p id="estimateBasis"></p><h2 id="costTitle"></h2><small id="routeText"></small></div><div class="estimatebody"><div id="offers"></div><div id="details" aria-live="polite"></div></div></section><div class="sharebox" id="sharePanel"><button id="share" type="button"></button><input id="shareUrl" aria-label="URL" readonly hidden></div></aside></div>
+<footer><strong>Parcel Note</strong><p id="foot"></p></footer></main>
+<noscript>JavaScript를 켜면 배송비를 조회할 수 있습니다.</noscript><script src="orders.js"></script><script src="simulator.js"></script><script>mountCustomer();</script></body></html>

@@ -507,3 +507,5 @@ input[aria-invalid=true] {
     scroll-margin-top:12px;
   }
 }
+
+.plain{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px 13px}.count,.packtotal{font-weight:750;letter-spacing:-.04em}.count{font-size:32px;margin:13px 0 0}.packtotal{font-size:22px;margin:0 0 8px}.packrow{display:grid;grid-template-columns:1fr minmax(80px,auto) auto;gap:16px;align-items:center;background:#f3f6eb;border-radius:8px;padding:10px 13px;margin-bottom:6px}.packrow b{font-variant-numeric:tabular-nums}.estimatebody .helper,.estimatebody .basis,.lines{margin-top:10px}#privateImport{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}#privateImport input{max-width:100%;font-size:12px}#otherWrap{margin-top:10px}#other{width:74px}#inventory .helper{margin:0}.estimatehead h2{font-size:22px}
