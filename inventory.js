@@ -24,7 +24,12 @@ function groupReady(lots, catalog) {
   }
   return [...orders].sort(([a],[b])=>a.localeCompare(b)).map(([order,items])=>{
     const lines=[...items.values()];
-    return {order,lines,units:lines.reduce((sum,x)=>sum+x.qty,0)};
+    for(const line of lines){
+      const kg=line.product?.kg;
+      line.netKg=Number.isFinite(kg)&&kg>0?Math.round(kg*line.qty*1e6)/1e6:null;
+    }
+    const netKg=lines.every(l=>l.netKg!==null)?lines.reduce((n,l)=>n+l.netKg,0):null;
+    return {order,lines,netKg,units:lines.reduce((sum,x)=>sum+x.qty,0)};
   });
 }
 
@@ -70,19 +75,35 @@ function packOrders(orders,cartons=exampleCartons) {
   }
   const boxes=batches.map(batch=>{
     let best=batch;
+    const rejected=[];
+    const netKg=batch.items.reduce((sum,item)=>sum+item.kg,0);
+    const productVolume=batch.items.reduce((sum,item)=>sum+volume(item.cm),0);
     for(const spec of cartons.slice(0,-1)){
       const trial=emptyCarton(spec);
       if(batch.items.every(item=>place(trial,item))){best=trial;break;}
+      const sortedSides=[...spec.inside].sort((a,b)=>a-b);
+      const tooLong=batch.items.find(item=>[...item.cm].sort((a,b)=>a-b).some((n,i)=>n>sortedSides[i]+1e-9));
+      let reason="layout";
+      if(netKg+spec.tare>spec.limit+1e-9)reason="weight";
+      else if(tooLong)reason="dimensions";
+      else if(productVolume>volume(spec.inside)+1e-8)reason="volume";
+      rejected.push({size:spec.size,reason,inside:spec.inside,limit:spec.limit,gross:netKg+spec.tare,
+        capacity:volume(spec.inside),fitted:trial.items.length,item:tooLong?.name,itemCm:tooLong?.cm});
+
     }
     const declared=best.items.every(p=>Number.isFinite(p.usd)&&p.usd>=0)
       ?best.items.reduce((sum,p)=>sum+p.usd,0):null;
-    return {size:best.spec.size,cm:best.spec.cm,kg:Math.round(best.mass*10000)/10000,
+    const counts=new Map();
+    for(const item of best.items)counts.set(item.order,(counts.get(item.order)||0)+1);
+    return {size:best.spec.size,cm:best.spec.cm,inside:best.spec.inside,limit:best.spec.limit,tare:best.spec.tare,
+      netKg,productVolume,rejected,orderUnits:[...counts].map(([order,qty])=>({order,qty})),kg:Math.round(best.mass*10000)/10000,
       units:best.items.length,value:declared,orders:[...new Set(best.items.map(p=>p.order))]};
   });
   return {boxes};
 }
 function buildInventory(lots,catalog,asOf,cartons=exampleCartons) {
   const orders=groupReady(lots,catalog);
-  return {orders,units:orders.reduce((sum,o)=>sum+o.units,0),orderCount:orders.length,asOf,projection:packOrders(orders,cartons)};
+  const netKg=orders.every(o=>o.netKg!==null)?orders.reduce((n,o)=>n+o.netKg,0):null;
+  return {orders,netKg,units:orders.reduce((sum,o)=>sum+o.units,0),orderCount:orders.length,asOf,projection:packOrders(orders,cartons)};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={exampleCartons,groupReady,packOrders,buildInventory,validDims};

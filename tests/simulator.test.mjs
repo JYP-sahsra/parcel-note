@@ -51,3 +51,26 @@ test('sample product photos are packaged locally and sharing excludes stock info
  const u=new URL(customer.publicLink('https://example.test/orders.html?customer=secret#lot','US','FEDEX','en'));
  assert.deepEqual(Object.fromEntries(u.searchParams),{to:'US',service:'FEDEX',lang:'en'});assert.equal(u.hash,'');
 });
+
+
+test('order lines reconcile to orders, carton contents and gross weight',()=>{
+  const r=customer.sampleLookup('DEMO-1001');
+  const [a,b]=r.orders;assert.deepEqual(a.lines.map(l=>l.netKg),[.56,.54]);
+  assert.deepEqual([a.netKg,b.netKg],[1.1,2.2]);
+  const [box]=r.projection.boxes;
+  assert.equal(box.tare,.42);assert.equal(box.kg,3.72);
+  assert.ok(Math.abs(box.netKg-r.netKg)<1e-9);
+  assert.ok(Math.abs(r.netKg+box.tare-box.kg)<1e-9);
+  assert.deepEqual(box.orderUnits.map(l=>l.qty),[3,3]);
+  assert.deepEqual(box.rejected.map(t=>[t.size,t.reason,t.capacity]),[['소','volume',15960]]);
+  assert.equal(box.productVolume,21498);
+});
+test('packing evidence distinguishes geometry from a true weight or volume limit',()=>{
+  function evidence(cm,kg,qty=1){return model.packOrders([{order:'test',lines:[{sku:'x',qty,product:{cm,kg}}]}]).boxes[0];}
+  assert.equal(evidence([1,1,1],.2).rejected.length,0);
+  assert.equal(evidence([37,3,3],1).rejected[0].reason,'dimensions');
+  assert.equal(evidence([1,1,1],7).rejected[0].reason,'weight');
+  assert.equal(customer.sampleLookup('DEMO-2001').projection.boxes[0].rejected[0].reason,'layout');
+  const bad=model.buildInventory([{order:'a',sku:'x',state:'stored',qty:4}],new Map(),'test');
+  assert.equal(bad.netKg,null);assert.equal(bad.projection.reason,'missing');
+});

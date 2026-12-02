@@ -16,7 +16,7 @@ function publicLink(href,cc,service,lang){
 }
 function mountCustomer(options={}){
   const lookupOrder=options.lookup||sampleLookup, quote=options.quote||rateData.demoPrice;
-  const firstKey=options.firstKey||"DEMO-1001";
+  const firstKey=options.firstKey??"DEMO-1001";
   const $=id=>document.getElementById(id), qp=new URLSearchParams(location.search);
   let lang=qp.get("lang")==="en"?"en":"ko", cc=qp.get("to")||"US";
   if(!/^[A-Z]{2}$/.test(cc))cc="US";
@@ -30,6 +30,30 @@ function mountCustomer(options={}){
   const carrierName=k=>({YUN:choose("윤 · DDP","YunExpress · DDP"),FEDEX:cc==="US"?"FedEx · DDU":"FedEx",MIR:choose("미르","MIR"),IDO:choose("아이두","IDO")})[k];
   function countryName(code){try{return new Intl.DisplayNames([lang],{type:"region"}).of(code);}catch{return code;}}
   function pair(parent,label,value){parent.append(elem("dt",null,label),elem("dd",null,value));}
+  const kg=n=>Number.isFinite(n)?new Intl.NumberFormat(lang,{maximumFractionDigits:4}).format(n)+" kg":"—";
+  function basis(p){
+    const kind=p?.weightBasis || (options.hideExamples?"file":"sample");
+    const names={sample:choose("예시 품목 기준","Sample reference"),measured:choose("상품 실측","Measured item"),category:choose("품목 기준","Category reference"),assumed:choose("예시 품목 가정","Illustrative category"),file:choose("재고 파일 기준","Inventory file")};
+    return names[kind]||names.file;
+  }
+  function explain(box, i){
+    const wrap=elem("div","carton-audit");
+    wrap.append(elem("strong",null,choose("박스 ","Box ")+(i+1)+" · "+name(box.size)+" · "+box.units+choose("개"," units")));
+    wrap.append(elem("p","small-note",choose("상품 ","Items ")+kg(box.netKg)+choose(" + 포장재 "," + packaging ")+kg(box.tare)+" = "+kg(box.kg)));
+    const headline=box.rejected.length?choose("더 작은 규격 검토 결과","Smaller cartons assessed"):choose("가장 작은 표준 규격에 모두 들어갑니다.","All items fit the smallest standard carton.");
+    if(box.rejected.length===0)wrap.append(elem("p","small-note",headline));
+    for(const t of box.rejected){
+      let why;
+      if(t.reason==="volume")why=choose("상품 부피 ","Folded volume ")+number(box.productVolume/1000)+" L > "+number(t.capacity/1000)+choose(" L 내부 용량"," L inside capacity");
+      else if(t.reason==="weight")why=choose("포장 포함 ","Gross ")+kg(t.gross)+" > "+kg(t.limit)+choose(" 허용"," limit");
+      else if(t.reason==="dimensions")why=choose("접은 상품 치수 ","Folded item ")+t.itemCm.join("×")+choose(" cm가 내부 치수 "," cm exceeds inner dimensions ")+t.inside.join("×")+" cm";
+      else why=choose("내부 ","Inside ")+t.inside.join("×")+" cm · "+choose("회전 배치 시 ","packing trial fit ")+t.fitted+"/"+box.units+choose("개까지만 적재"," units");
+      wrap.append(elem("p","small-note",name(t.size)+choose("박스 제외 · "," ruled out · ")+why));
+    }
+    wrap.append(elem("p","small-note",name(box.size)+choose("박스 배정 · 내부 "," selected · inside ")+box.inside.join("×")+" cm · "+kg(box.kg)+" / "+kg(box.limit)+choose(" 허용"," limit")));
+    const list=elem("small","sub",box.orderUnits.map(l=>l.order+" × "+l.qty).join(" · "));wrap.append(list);
+    return wrap;
+  }
   function packRows(parent,boxes){
     for(const size of sizes){
       const same=boxes.filter(x=>x.size===size);if(!same.length)continue;
@@ -37,6 +61,9 @@ function mountCustomer(options={}){
       const dims=same[0].nominal||same[0].cm;
       row.append(elem("strong",null,name(size)+choose(" 박스"," box")),elem("span","sub",dims.map(number).join(" × ")+" cm"),elem("b",null,"× "+same.length));parent.append(row);
     }
+    const detail=elem("details","packing-proof");detail.open=boxes.length===1;
+    detail.append(elem("summary",null,choose("왜 이 박스인가요?","Why these cartons?")));
+    boxes.forEach((box,i)=>detail.append(explain(box,i)));parent.append(detail);
   }
   function labels(){
     const labels={title:choose("출고 예상 배송비","Shipping estimate"),intro:choose("한 주문번호로 배송 요청 전인 모든 보관 상품을 확인하세요. 도착국과 배송사를 선택하면 예상 운임을 볼 수 있습니다.","Check all stored inventory for an order, then select the destination and service."),
@@ -71,9 +98,13 @@ function mountCustomer(options={}){
         }else photo.append(elem("small",null,alt));
         const desc=elem("div","stockdesc");desc.append(elem("strong",null,title));
         if(p?.option)desc.append(elem("small",null,lang==="en"&&p.enOption?p.enOption:p.option));
+        const formula=line.netKg===null?choose("단위중량 확인 필요","Unit weight needed"):
+          basis(p)+" · "+number(line.qty)+choose("개 × "," × ")+kg(p.kg)+" = "+kg(line.netKg);
+        desc.append(elem("small","weightformula",formula));
+        if(p?.weightSource)desc.append(elem("small","sub",p.weightSource));
         row.append(photo,desc,elem("span","quantity",number(line.qty)+choose("개"," units")));group.append(row);
       }
-      host.append(group);
+      group.append(elem("p","ordersub",choose("주문 상품중량 소계","Order item subtotal")+"  "+kg(order.netKg)));host.append(group);
     }
   }
   function stock(){
@@ -83,6 +114,14 @@ function mountCustomer(options={}){
     host.append(elem("p","count",number(record.units)+choose("개"," units")),elem("p","helper",choose("같은 고객의 보관 재고 · 주문 "+record.orderCount+"건 · "+record.asOf,"All stored units across "+record.orderCount+" orders · "+record.asOf)));
     inventoryRows(host);
     const p=record.projection;
+    if(record.units){
+      const total=elem("div","mass-proof");
+      total.append(elem("strong",null,choose("전체 상품중량","Total item weight")+"  "+kg(record.netKg)));
+      if(p?.boxes.length){
+        const tare=p.boxes.reduce((s,b)=>s+b.tare,0),gross=p.boxes.reduce((s,b)=>s+b.kg,0);
+        total.append(elem("small",null,choose("상품 ","Goods ")+kg(record.netKg)+choose(" + 포장재 "," + packing ")+kg(tare)+choose(" = 예상 실중량 "," = estimated gross ")+kg(gross)));
+      }host.append(total);
+    }
     if(!p||!p.boxes.length){packing.append(elem("p","empty",!record.units?choose("출고 가능한 재고가 없습니다.","No stock available to ship."):(p?.reason==="oversized"?choose("표준 대박스의 치수 또는 허용중량을 넘는 상품이 있어 포장 확인이 필요합니다.","An item exceeds the large carton dimensions or weight limit."):choose("상품별 포장 정보 확인 후 전체 견적을 산출할 수 있습니다.","Complete packing data is needed for an estimate."))));}else{
       packing.append(elem("p","packtotal",choose("예상 ","Expected ")+p.boxes.length+choose("박스"," box(es)")));packRows(packing,p.boxes);
     }
@@ -107,7 +146,7 @@ function mountCustomer(options={}){
         const list=elem("div","weightlist");
         if(q.details?.length){
           const table=elem("table"),thead=table.createTHead(),head=thead.insertRow(),body=table.createTBody();
-          [choose("박스","Box"),choose("실중량","Gross"),choose("부피중량","Volume wt."),choose("과금중량","Billed")].forEach(v=>{const th=elem("th",null,v);th.scope="col";head.append(th);});
+          [choose("박스","Box"),choose("예상 실중량","Est. gross"),choose("부피중량","Volume wt."),choose("과금중량","Billed")].forEach(v=>{const th=elem("th",null,v);th.scope="col";head.append(th);});
           q.details.forEach((d,i)=>{const row=body.insertRow();[name(boxes[i].size)+" "+(i+1),number(d.actual??boxes[i].kg),number(d.dimensional),number(d.kg)].forEach(v=>row.append(elem("td",null,v)));});
           list.append(table,elem("p","helper",choose("단위 kg · 실중량에는 포장재가 포함됩니다.","Weights in kg, including packaging.")));
           if(q.details[0].divisor)list.append(elem("p","helper",choose("부피중량 = 박스 세 변(cm)의 곱 ÷ ","Volume weight = L × W × H (cm) ÷ ")+number(q.details[0].divisor)+choose(". 박스별로 큰 중량을 요율 단위로 올림합니다.",". The higher weight per box is rounded up to the billing increment.")));
@@ -118,7 +157,7 @@ function mountCustomer(options={}){
     }
   }
   function render(){labels();stock();amounts();}
-  function find(key){unknown=true;record=lookupOrder(key);stock();amounts();}
+  function find(key){unknown=Boolean(key);record=lookupOrder(key);stock();amounts();}
   $("order").value=firstKey;$("order").placeholder=options.placeholder||"DEMO-1001";
   $("lookup").onsubmit=e=>{e.preventDefault();find($("order").value.trim());};
   $("order").oninput=()=>{unknown=false;record=null;stock();amounts();};
