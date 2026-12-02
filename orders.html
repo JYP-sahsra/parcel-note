@@ -4,11 +4,11 @@
 <main class="frame"><div class="intro"><span class="source" id="basis"></span><h1 id="title">출고 예상 배송비</h1><p id="intro"></p></div>
 <div class="layout"><div><section class="panel"><h2 id="lookupTitle"></h2>
 <form id="lookup" autocomplete="off"><label for="order" id="orderLabel"></label><div class="fieldrow"><input type="text" id="order" spellcheck="false" maxlength="64"><button class="dark" id="submit"></button></div></form>
-<div class="lookupnote"><button class="textbtn" type="button" id="example"></button></div>
+<div class="lookupnote"><button class="textbtn" type="button" id="example"></button><button class="textbtn" type="button" id="bulk"></button></div>
 <div id="inventory" aria-live="polite"></div></section>
-<section class="panel"><h2 id="routeTitle"></h2><div class="route"><div><small id="fromLabel"></small><strong id="from"></strong></div><span aria-hidden="true">→</span><label><small id="toLabel"></small><select id="country"></select></label></div><label id="otherWrap" hidden><span id="otherLabel"></span> <input id="other" maxlength="2" autocapitalize="characters" placeholder="BR"></label></section>
 <section class="panel"><h2 id="packingTitle"></h2><div id="packing"></div></section>
+<section class="panel"><h2 id="routeTitle"></h2><div class="route"><div><small id="fromLabel"></small><strong id="from"></strong></div><span aria-hidden="true">→</span><label><small id="toLabel"></small><select id="country"></select></label></div><label id="otherWrap" hidden><span id="otherLabel"></span> <input id="other" maxlength="2" autocapitalize="characters" placeholder="BR"></label></section>
 </div>
 <aside class="results"><section class="panel estimate"><div class="estimatehead"><p id="estimateBasis"></p><h2 id="costTitle"></h2><small id="routeText"></small></div><div class="estimatebody"><div id="offers"></div><div id="details" aria-live="polite"></div></div></section><div class="sharebox" id="sharePanel"><button id="share" type="button"></button><input id="shareUrl" aria-label="URL" readonly hidden></div></aside></div>
 <footer><strong>Parcel Note</strong><p id="foot"></p></footer></main>
-<noscript>JavaScript를 켜면 배송비를 조회할 수 있습니다.</noscript><script src="orders.js"></script><script src="simulator.js"></script><script>mountCustomer();</script></body></html>
+<noscript>JavaScript를 켜면 배송비를 조회할 수 있습니다.</noscript><script src="orders.js"></script><script src="inventory.js"></script><script src="simulator.js"></script><script>mountCustomer();</script></body></html>
