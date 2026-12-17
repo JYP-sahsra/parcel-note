@@ -1,2 +1,52 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0; url=../index.html#b"><title>예상 배송비 · b</title></head><body><a href="../index.html#b">가상 주문 화면 열기 · b</a></body></html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>보관 재고 배송비 · 신상마켓</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#fa4661;--dark:#202124;--muted:#676c77;--line:#e5e7eb;--soft:#f6f7fa;--accent:#ce2148;--rose:#fff2f5}
+body{margin:0;color:var(--dark);font:15px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Arial,sans-serif;letter-spacing:-.018em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;word-break:keep-all}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit;color:inherit;border:1px solid #d8dce1;border-radius:8px;background:white;padding:10px 13px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:#222}
+:focus-visible{outline:3px solid #4867d9;outline-offset:3px}
+h1,h2,p,ul{margin:0}
+h1{font-size:30px;letter-spacing:-.045em;line-height:1.34}
+h2{font-size:19px;margin:0 0 16px}
+small,p{color:var(--muted)}
+.wrap{max-width:1164px;margin:auto;padding-inline:32px}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.head,.to>div,.destination,.choice>span,.pair,li,.lothead,summary,.landing a,.sender{display:flex;align-items:center}
+.bar{min-height:76px;gap:16px}
+.brand{color:#f82957;font-size:22px;font-weight:950;letter-spacing:-.065em;gap:5px;line-height:1.1}
+.brand svg{flex:none;width:23px}
+
+.bar{justify-content:space-between;max-width:1050px}
+main{max-width:560px;margin:clamp(24px,8vh,100px) auto;padding:0 22px}
+h1{margin:18px 0 10px}section{margin-top:36px;border-top:2px solid #222;border-bottom:1px solid var(--line);padding:24px 0}
+p{line-height:1.75}h2{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+h2:before{content:'';width:8px;height:8px;background:#fa4661;flex:none;border-radius:50%;box-shadow:0 0 0 5px #fff0f2;margin:5px}
+#footer{display:block;margin-top:18px;font-size:13px}
+@media(max-width:550px){.wrap{padding:0 20px}.bar{min-height:62px}.brand{font-size:18px}.brand svg{width:18px}h1{font-size:26px}select{padding:6px 8px;font-size:14px}}
+</style></head>
+<body><header><div class="bar wrap"><div class="brand"><svg aria-hidden="true" viewBox="0 0 28 34"><path fill="currentColor" d="M5 4 28 0l-2 8-15 3-.5 2 14-2-3.5 18L0 34l1.8-8 13-3 .6-2.5L2 23Z"/></svg><span id="brand">신상마켓</span></div>
+<select id="language" aria-label="언어"><option lang="ko" value="0">한국어</option><option lang="ja" value="1">日本語</option><option lang="en" value="2">English</option><option lang="zh-Hans" value="3">简体中文</option><option lang="zh-Hant" value="4">繁體中文</option></select></div></header>
+<main><svg width="98" height="82" viewBox="0 0 100 85" aria-hidden="true"><path fill="#fea3b4" d="m6 22 44-19 44 19-44 19z"/><path fill="#fc4763" d="m6 22 44 19v42L6 63z"/><path fill="#bd2546" d="m50 41 44-19v41L50 83z"/><path fill="#fff2f4" d="m22 15 11-5 44 19v16l-11 5V34Z"/><path fill="white" d="m15 41 21 9v13l-21-9z"/></svg><h1 id="title">보관 재고 배송비</h1><p id="lead">입고가 완료되고 배송 요청을 기다리는 상품을 합산해 계산합니다.</p>
+<section><h2 id="state">현재 주문 조회를 준비하고 있습니다.</h2><p id="info">이 페이지에서는 주문번호를 입력하거나 재고를 조회할 수 없습니다. 배송비가 궁금하시면 담당 Account Manager에게 문의해 주세요.</p></section>
+<small id="footer">이 화면에서는 배송 요청과 결제가 진행되지 않습니다.</small></main>
+<script>
+const messages={"brand":["신상마켓","シンサンマーケット","Sinsang Market","新款市场","新款市場"],"language":["언어","言語","Language","语言","語言"],"title":["보관 재고 배송비","保管商品の送料","Shipping for items in storage","库存商品运费","庫存商品運費"],"lead":["입고가 완료되고 배송 요청을 기다리는 상품을 합산해 계산합니다.","入庫済みで発送依頼を待っている商品をまとめて計算します。","The estimate covers all items received and awaiting a shipping request.","按已入库且尚未申请发货的全部商品计算。","按已入庫且尚未申請出貨的全部商品計算。"],"state":["현재 주문 조회를 준비하고 있습니다.","現在、注文照会の準備中です。","Order lookup is not available yet.","订单查询功能尚未开放。","訂單查詢功能尚未開放。"],"info":["이 페이지에서는 주문번호를 입력하거나 재고를 조회할 수 없습니다. 배송비가 궁금하시면 담당 Account Manager에게 문의해 주세요.","このページでは注文番号の入力や在庫の確認はできません。送料は担当のAccount Managerまでお問い合わせください。","You can’t enter an order number or view inventory here. Please contact your Account Manager for a shipping estimate.","本页暂不支持输入订单号或查看库存。如需预估运费，请联系您的 Account Manager。","此頁面暫不開放輸入訂單編號或查詢庫存。如需試算運費，請聯絡您的 Account Manager。"],"footer":["이 화면에서는 배송 요청과 결제가 진행되지 않습니다.","この画面で発送依頼や決済は行われません。","No shipping requests or payments are made here.","此页面不会发货或扣款。","此頁面不會出貨或扣款。"]};
+const menu=document.getElementById('language');
+function display(i){
+  menu.value=String(i);
+  document.documentElement.lang=menu.selectedOptions[0].lang;
+  menu.setAttribute('aria-label',messages.language[i]);
+  for(const key of Object.keys(messages))if(key!=='language')document.getElementById(key).textContent=messages[key][i];
+  document.title=messages.title[i]+' · '+messages.brand[i];
+}
+menu.onchange=()=>display(menu.selectedIndex);
+const locale=navigator.language.toLowerCase();
+display(locale.startsWith('ko')?0:locale.startsWith('ja')?1:/^zh-(tw|hk|hant|mo)/.test(locale)?4:locale.startsWith('zh')?3:2);
+</script></body></html>

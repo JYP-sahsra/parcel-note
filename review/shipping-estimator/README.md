@@ -1,14 +1,3 @@
-# 예상 배송비 화면 검토
+# Shipping estimate
 
-[시작 화면](./index.html)에서 [메일](./mail/index.html), [A안](./a/index.html), [B안](./b/index.html)을 선택할 수 있습니다. GitHub 코드 화면에서는 index.html 파일의 Download raw file 버튼으로 내려받은 다음 브라우저에서 열어 주세요. 이미지와 계산 코드가 이 파일에 포함되어 있습니다.
-
-## 검토 순서
-
-1. 메일에서 예상 배송비 확인을 누르고 예시 번호를 선택합니다.
-2. 주문 3건의 합계가 6개, 3.30 kg인지 확인합니다. 다른 가상 주문번호로 들어가도 동일한 전체 보관 재고를 보여 줍니다.
-3. 일본의 항공특송 일반 및 압축을 선택하고 A안과 B안에서 동일한 금액이 표시되는지 비교합니다. 대만과 홍콩은 표준배송 DDP, 캐나다는 FedEx DDU 예시입니다.
-4. 코드 검증은 이 폴더에서 node --test review.test.cjs 로 실행합니다.
-
-## 적용 범위
-
-검토판은 예시 데이터만 사용합니다. 실주문 조회, 로그인, 발송, 결제, 운영 배치는 연결하지 않았습니다. 고객용으로 전환할 때는 예시 번호와 검토 메뉴를 제거하고, 이메일 진입 시 서버에서 수신 매장과 주문 소유권을 대조한 후 해당 매장의 재고만 조회해야 합니다.
+The public page is informational while access is closed. The mail and comparison links all display this state. Run `node --test review.test.cjs` in this directory to check every entry point.
